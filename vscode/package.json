@@ -19,6 +19,12 @@
     "vscode:prepublish": "npm run sync-grammar"
   },
   "contributes": {
+    "configurationDefaults": {
+      "[nblk]": {
+        "editor.unicodeHighlight.ambiguousCharacters": false,
+        "editor.unicodeHighlight.invisibleCharacters": false
+      }
+    },
     "languages": [
       {
         "id": "nblk",
