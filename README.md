@@ -12,3 +12,17 @@ files (`.nblk`).
 
 Open the extension's folder in VS Code and press F5. The grammar is copied
 into the extension and a window with the extension loaded opens.
+
+## Grammar tests
+
+The samples in `grammar/tests/samples.json` are coloured with the same engine
+VS Code uses, and compared with the result kept in `grammar/tests/shapes.txt`.
+
+```
+cd grammar
+npm install
+npm test
+```
+
+If a change to the grammar changes the colours on purpose, read the diff,
+then regenerate `shapes.txt` with `npm run update`.

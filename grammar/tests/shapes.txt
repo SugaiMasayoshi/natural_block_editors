@@ -1,0 +1,65 @@
+---- "C++ 100% a > b 10~20人 2^10 you@example.com"
+  "C++ 100% a > b 10~20人 2^10 you@example.com"
+---- "=見出し\n本文 a > b\n>右寄せ"
+  "=見出し"  "="=keyword.control.alignment.nblk
+  "本文 a > b"
+  ">右寄せ"  ">"=keyword.control.alignment.nblk
+---- ":!危険:! と :%成功:% と :*強調:*"
+  ":!危険:! と :%成功:% と :*強調:*"  ":!"=keyword.other.decoration.nblk  ":!"=keyword.other.decoration.nblk  ":%"=keyword.other.decoration.nblk  ":%"=keyword.other.decoration.nblk  ":*"=keyword.other.decoration.nblk  ":*"=keyword.other.decoration.nblk
+---- ":!*緊急::普通"
+  ":!*緊急::普通"  ":!*"=keyword.other.decoration.nblk  "::"=keyword.other.decoration.nblk
+---- ":@https://example.com:@ を参照"
+  ":@https://example.com:@ を参照"  ":@"=keyword.other.decoration.nblk  "https://example.com"=markup.inline.raw.string.custom.nblk  ":@"=keyword.other.decoration.nblk
+---- "比較は`a == b`です"
+  "比較は`a == b`です"  "`"=markup.inline.raw.string.nblk  "a == b"=markup.inline.raw.string.nblk  "`"=markup.inline.raw.string.nblk
+---- "`\ncat a | grep ^ ~ :!\n`"
+  "`"  "`"=markup.inline.raw.string.nblk
+  "cat a | grep ^ ~ :!"  "cat a | grep ^ ~ :!"=markup.inline.raw.string.nblk
+  "`"  "`"=markup.inline.raw.string.nblk
+---- "^左^^右^"
+  "^左^^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "=^A^B^>C^"
+  "=^A^B^>C^"  "="=keyword.control.alignment.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  ">"=keyword.control.alignment.nblk  "^"=keyword.control.row.nblk
+---- "^左のセル\n2行目 ~ 文中^右^"
+  "^左のセル"  "^"=keyword.control.row.nblk
+  "2行目 ~ 文中^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "~\n<品名^>価格^\nりんご^150^\n~"
+  "~"  "~"=keyword.control.table.nblk
+  "<品名^>価格^"  "<"=keyword.control.alignment.nblk  "^"=keyword.control.row.nblk  ">"=keyword.control.alignment.nblk  "^"=keyword.control.row.nblk
+  "りんご^150^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+  "~"  "~"=keyword.control.table.nblk
+---- "^左\n~\n^A^B^\n~\n^右^"
+  "^左"  "^"=keyword.control.row.nblk
+  "~"  "~"=keyword.control.table.nblk
+  "^A^B^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+  "~"  "~"=keyword.control.table.nblk
+  "^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "^~\n^A^B^\n~^右^"
+  "^~"  "^"=keyword.control.row.nblk  "~"=keyword.control.table.nblk
+  "^A^B^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+  "~^右^"  "~"=keyword.control.table.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "^<~\n^A^\n~^右^"
+  "^<~"  "^"=keyword.control.row.nblk  "<"=keyword.control.alignment.nblk  "~"=keyword.control.table.nblk
+  "^A^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+  "~^右^"  "~"=keyword.control.table.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "\\^行頭のエスケープ\n\\~ も\n途中の \\^ と \\: と \\`"
+  "\\^行頭のエスケープ"  "\\^"=constant.character.escape.nblk
+  "\\~ も"  "\\~"=constant.character.escape.nblk
+  "途中の \\^ と \\: と \\`"  "\\:"=constant.character.escape.nblk  "\\`"=constant.character.escape.nblk
+---- ":---\\%off"
+  ":---\\%off"  ":---"=keyword.other.decoration.nblk  "\\%"=constant.character.escape.nblk
+---- "^10~20^人^"
+  "^10~20^人^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "^\\<a^b^"
+  "^\\<a^b^"  "^"=keyword.control.row.nblk  "\\<"=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "=^\\=a^b^"
+  "=^\\=a^b^"  "="=keyword.control.alignment.nblk  "^"=keyword.control.row.nblk  "\\="=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "^a^\\>b^"
+  "^a^\\>b^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "\\>"=constant.character.escape.nblk  "^"=keyword.control.row.nblk
+---- "^\\~a^b^"
+  "^\\~a^b^"  "^"=keyword.control.row.nblk  "\\~"=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "~\n\\<a^b^\n^\\=c^d^\n~"
+  "~"  "~"=keyword.control.table.nblk
+  "\\<a^b^"  "\\<"=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+  "^\\=c^d^"  "^"=keyword.control.row.nblk  "\\="=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+  "~"  "~"=keyword.control.table.nblk
