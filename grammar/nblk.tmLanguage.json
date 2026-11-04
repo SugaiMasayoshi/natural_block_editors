@@ -53,12 +53,12 @@
 			}
 		},
 		"custom": {
-			"comment": "From a cluster that marks a run as custom to the next that unmarks it (another @, or a reset), or to the end of the line. The text is a payload the app reads, not always a link, and is coloured apart from raw text.",
+			"comment": "From a cluster that marks a run as custom to the next that unmarks it (another @, or a reset), or to the end of the line. The text is a payload the app reads, not prose: it takes raw text's colour, and the markers around it tell the two apart.",
 			"begin": "(:[+\\-!%*]*@[+\\-!%*]*)",
 			"beginCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
 			"end": "(:[+\\-!%*]*[@:][+\\-!%*@:]*)|$",
 			"endCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
-			"contentName": "variable.other.custom.nblk",
+			"contentName": "markup.inline.raw.string.custom.nblk",
 			"patterns": [
 				{ "include": "#escape" },
 				{ "include": "#raw" },
