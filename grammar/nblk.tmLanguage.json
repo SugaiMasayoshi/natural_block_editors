@@ -2,7 +2,7 @@
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "natural_block",
 	"scopeName": "text.nblk",
-	"comment": "Colours what the parser reads as markup, and nothing else: prose stays plain.",
+	"comment": "Colours what the parser reads as markup, and nothing else: prose stays plain. The order of `repository` is for reading; only the order inside each `patterns` decides what is tried first.",
 	"patterns": [
 		{ "include": "#raw" },
 		{ "include": "#line-escape" },
@@ -12,12 +12,6 @@
 		{ "include": "#inline" }
 	],
 	"repository": {
-		"raw": {
-			"comment": "Backticks up to a run of exactly as many. Nothing inside is markup; an unclosed one runs to the end of the document.",
-			"name": "markup.inline.raw.string.nblk",
-			"begin": "(`+)",
-			"end": "(?<!`)\\1(?!`)"
-		},
 		"escape": {
 			"comment": "Escapes that work anywhere.",
 			"name": "constant.character.escape.nblk",
@@ -28,13 +22,30 @@
 			"name": "constant.character.escape.nblk",
 			"match": "^\\\\[<=>^~]"
 		},
+		"cell-escape": {
+			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers.",
+			"patterns": [
+				{ "name": "constant.character.escape.nblk", "match": "\\\\\\^" },
+				{ "name": "constant.character.escape.nblk", "match": "(?<=\\^)\\\\[<=>~]" }
+			]
+		},
+
 		"line-align": {
-			"comment": "An alignment marker at the start of a line opens a block.",
+			"comment": "An alignment marker at the start of a line.",
 			"name": "keyword.control.alignment.nblk",
 			"match": "^[<=>]"
 		},
+		"separator": {
+			"comment": "A ^ between cells, and the marker that aligns the next cell.",
+			"match": "(\\^)([<=>])?",
+			"captures": {
+				"1": { "name": "keyword.control.row.nblk" },
+				"2": { "name": "keyword.control.alignment.nblk" }
+			}
+		},
+
 		"cluster": {
-			"comment": "A colon followed by decoration characters. A backslash right after one escapes a decoration character and ends the cluster.",
+			"comment": "A colon followed by decoration characters. A backslash right after one escapes a decoration character and ends the cluster, so that escape belongs here.",
 			"match": "(:[+\\-!%*@:]+)(\\\\[+\\-!%*@])?",
 			"captures": {
 				"1": { "name": "keyword.other.decoration.nblk" },
@@ -55,6 +66,7 @@
 			]
 		},
 		"inline": {
+			"comment": "What a line holds wherever it is.",
 			"patterns": [
 				{ "include": "#escape" },
 				{ "include": "#raw" },
@@ -62,20 +74,12 @@
 				{ "include": "#cluster" }
 			]
 		},
-		"cell-escape": {
-			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers.",
-			"patterns": [
-				{ "name": "constant.character.escape.nblk", "match": "\\\\\\^" },
-				{ "name": "constant.character.escape.nblk", "match": "(?<=\\^)\\\\[<=>~]" }
-			]
-		},
-		"separator": {
-			"comment": "A ^ between cells, and the marker that aligns the next cell.",
-			"match": "(\\^)([<=>])?",
-			"captures": {
-				"1": { "name": "keyword.control.row.nblk" },
-				"2": { "name": "keyword.control.alignment.nblk" }
-			}
+
+		"raw": {
+			"comment": "Backticks up to a run of exactly as many. Nothing inside is markup; an unclosed one runs to the end of the document.",
+			"name": "markup.inline.raw.string.nblk",
+			"begin": "(`+)",
+			"end": "(?<!`)\\1(?!`)"
 		},
 		"row": {
 			"comment": "From a ^ at the start of a line to a ^ that ends a line. A cell can span lines.",
@@ -91,16 +95,6 @@
 				{ "include": "#raw" },
 				{ "include": "#cell-escape" },
 				{ "include": "#cell-table" },
-				{ "include": "#separator" },
-				{ "include": "#inline" }
-			]
-		},
-		"table-body": {
-			"patterns": [
-				{ "include": "#raw" },
-				{ "name": "constant.character.escape.nblk", "match": "^\\\\[<=>^~]" },
-				{ "include": "#cell-escape" },
-				{ "name": "keyword.control.alignment.nblk", "match": "^[<=>]" },
 				{ "include": "#separator" },
 				{ "include": "#inline" }
 			]
@@ -123,6 +117,17 @@
 			"end": "^(~)",
 			"endCaptures": { "1": { "name": "keyword.control.table.nblk" } },
 			"patterns": [{ "include": "#table-body" }]
+		},
+		"table-body": {
+			"comment": "A table's rows; a line may leave out its opening ^.",
+			"patterns": [
+				{ "include": "#raw" },
+				{ "include": "#line-escape" },
+				{ "include": "#cell-escape" },
+				{ "include": "#line-align" },
+				{ "include": "#separator" },
+				{ "include": "#inline" }
+			]
 		}
 	}
 }
