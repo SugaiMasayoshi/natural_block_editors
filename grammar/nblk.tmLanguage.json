@@ -53,12 +53,12 @@
 			}
 		},
 		"custom": {
-			"comment": "From a cluster that marks a run as custom to the next that unmarks it (another @, or a reset), or to the end of the line. The text is the payload, such as a URL.",
+			"comment": "From a cluster that marks a run as custom to the next that unmarks it (another @, or a reset), or to the end of the line. The text is a payload the app reads, not always a link, and is coloured apart from raw text.",
 			"begin": "(:[+\\-!%*]*@[+\\-!%*]*)",
 			"beginCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
 			"end": "(:[+\\-!%*]*[@:][+\\-!%*@:]*)|$",
 			"endCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
-			"contentName": "markup.underline.link.nblk string.other.link.nblk",
+			"contentName": "variable.other.custom.nblk",
 			"patterns": [
 				{ "include": "#escape" },
 				{ "include": "#raw" },
