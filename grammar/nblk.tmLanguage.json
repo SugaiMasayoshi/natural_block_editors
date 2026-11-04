@@ -4,12 +4,24 @@
 	"scopeName": "text.nblk",
 	"comment": "Colours what the parser reads as markup, and nothing else: prose stays plain. The order of `repository` is for reading; only the order inside each `patterns` decides what is tried first.",
 	"patterns": [
-		{ "include": "#raw" },
-		{ "include": "#line-escape" },
-		{ "include": "#row" },
-		{ "include": "#table" },
-		{ "include": "#line-align" },
-		{ "include": "#inline" }
+		{
+			"include": "#raw"
+		},
+		{
+			"include": "#line-escape"
+		},
+		{
+			"include": "#row"
+		},
+		{
+			"include": "#table"
+		},
+		{
+			"include": "#line-align"
+		},
+		{
+			"include": "#inline"
+		}
 	],
 	"repository": {
 		"escape": {
@@ -25,11 +37,16 @@
 		"cell-escape": {
 			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers.",
 			"patterns": [
-				{ "name": "constant.character.escape.nblk", "match": "\\\\\\^" },
-				{ "name": "constant.character.escape.nblk", "match": "(?<=\\^)\\\\[<=>~]" }
+				{
+					"name": "constant.character.escape.nblk",
+					"match": "\\\\\\^"
+				},
+				{
+					"name": "constant.character.escape.nblk",
+					"match": "(?<=\\^)\\\\[<=>~]"
+				}
 			]
 		},
-
 		"line-align": {
 			"comment": "An alignment marker at the start of a line.",
 			"name": "keyword.control.alignment.nblk",
@@ -39,42 +56,70 @@
 			"comment": "A ^ between cells, and the marker that aligns the next cell.",
 			"match": "(\\^)([<=>])?",
 			"captures": {
-				"1": { "name": "keyword.control.row.nblk" },
-				"2": { "name": "keyword.control.alignment.nblk" }
+				"1": {
+					"name": "keyword.control.row.nblk"
+				},
+				"2": {
+					"name": "keyword.control.alignment.nblk"
+				}
 			}
 		},
-
 		"cluster": {
 			"comment": "A colon followed by decoration characters. A backslash right after one escapes a decoration character and ends the cluster, so that escape belongs here.",
 			"match": "(:[+\\-!%*@:]+)(\\\\[+\\-!%*@])?",
 			"captures": {
-				"1": { "name": "keyword.other.decoration.nblk" },
-				"2": { "name": "constant.character.escape.nblk" }
+				"1": {
+					"name": "keyword.other.decoration.nblk"
+				},
+				"2": {
+					"name": "constant.character.escape.nblk"
+				}
 			}
 		},
 		"custom": {
 			"comment": "From a cluster that marks a run as custom to the next that unmarks it (another @, or a reset), or to the end of the line. The text is a payload the app reads, not prose: it takes raw text's colour, and the markers around it tell the two apart.",
 			"begin": "(:[+\\-!%*]*@[+\\-!%*]*)",
-			"beginCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.other.decoration.nblk"
+				}
+			},
 			"end": "(:[+\\-!%*]*[@:][+\\-!%*@:]*)|$",
-			"endCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
+			"endCaptures": {
+				"1": {
+					"name": "keyword.other.decoration.nblk"
+				}
+			},
 			"contentName": "markup.inline.raw.string.custom.nblk",
 			"patterns": [
-				{ "include": "#escape" },
-				{ "include": "#raw" },
-				{ "include": "#cluster" }
+				{
+					"include": "#escape"
+				},
+				{
+					"include": "#raw"
+				},
+				{
+					"include": "#cluster"
+				}
 			]
 		},
 		"inline": {
 			"comment": "What a line holds wherever it is.",
 			"patterns": [
-				{ "include": "#escape" },
-				{ "include": "#raw" },
-				{ "include": "#custom" },
-				{ "include": "#cluster" }
+				{
+					"include": "#escape"
+				},
+				{
+					"include": "#raw"
+				},
+				{
+					"include": "#custom"
+				},
+				{
+					"include": "#cluster"
+				}
 			]
 		},
-
 		"raw": {
 			"comment": "Backticks up to a run of exactly as many. Nothing inside is markup; an unclosed one runs to the end of the document.",
 			"name": "markup.inline.raw.string.nblk",
@@ -85,48 +130,104 @@
 			"comment": "From a ^ at the start of a line to a ^ that ends a line. A cell can span lines.",
 			"begin": "^([<=>])?(\\^)([<=>])?",
 			"beginCaptures": {
-				"1": { "name": "keyword.control.alignment.nblk" },
-				"2": { "name": "keyword.control.row.nblk" },
-				"3": { "name": "keyword.control.alignment.nblk" }
+				"1": {
+					"name": "keyword.control.alignment.nblk"
+				},
+				"2": {
+					"name": "keyword.control.row.nblk"
+				},
+				"3": {
+					"name": "keyword.control.alignment.nblk"
+				}
 			},
 			"end": "(\\^)$",
-			"endCaptures": { "1": { "name": "keyword.control.row.nblk" } },
+			"endCaptures": {
+				"1": {
+					"name": "keyword.control.row.nblk"
+				}
+			},
 			"patterns": [
-				{ "include": "#raw" },
-				{ "include": "#cell-escape" },
-				{ "include": "#cell-table" },
-				{ "include": "#separator" },
-				{ "include": "#inline" }
+				{
+					"include": "#raw"
+				},
+				{
+					"include": "#cell-escape"
+				},
+				{
+					"include": "#cell-table"
+				},
+				{
+					"include": "#separator"
+				},
+				{
+					"include": "#inline"
+				}
 			]
 		},
 		"table": {
 			"comment": "From a ~ at the start of a line to a ~ at the start of a line.",
 			"begin": "^([<=>])?(~)",
 			"beginCaptures": {
-				"1": { "name": "keyword.control.alignment.nblk" },
-				"2": { "name": "keyword.control.table.nblk" }
+				"1": {
+					"name": "keyword.control.alignment.nblk"
+				},
+				"2": {
+					"name": "keyword.control.table.nblk"
+				}
 			},
 			"end": "^(~)",
-			"endCaptures": { "1": { "name": "keyword.control.table.nblk" } },
-			"patterns": [{ "include": "#table-body" }]
+			"endCaptures": {
+				"1": {
+					"name": "keyword.control.table.nblk"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#table-body"
+				}
+			]
 		},
 		"cell-table": {
 			"comment": "Inside a row, a ~ opens a table at the head of a cell or at the start of one of its lines.",
 			"begin": "(?:(?<=\\^)|(?<=\\^[<=>])|^)(~)",
-			"beginCaptures": { "1": { "name": "keyword.control.table.nblk" } },
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.table.nblk"
+				}
+			},
 			"end": "^(~)",
-			"endCaptures": { "1": { "name": "keyword.control.table.nblk" } },
-			"patterns": [{ "include": "#table-body" }]
+			"endCaptures": {
+				"1": {
+					"name": "keyword.control.table.nblk"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#table-body"
+				}
+			]
 		},
 		"table-body": {
 			"comment": "A table's rows; a line may leave out its opening ^.",
 			"patterns": [
-				{ "include": "#raw" },
-				{ "include": "#line-escape" },
-				{ "include": "#cell-escape" },
-				{ "include": "#line-align" },
-				{ "include": "#separator" },
-				{ "include": "#inline" }
+				{
+					"include": "#raw"
+				},
+				{
+					"include": "#line-escape"
+				},
+				{
+					"include": "#cell-escape"
+				},
+				{
+					"include": "#line-align"
+				},
+				{
+					"include": "#separator"
+				},
+				{
+					"include": "#inline"
+				}
 			]
 		}
 	}
