@@ -1,0 +1,15 @@
+// Launches the extension in a new window, with the grammar copied in first.
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Extension",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}"
+			],
+			"preLaunchTask": "npm: sync-grammar"
+		}
+	]
+}

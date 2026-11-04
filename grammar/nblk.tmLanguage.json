@@ -1,0 +1,128 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "natural_block",
+	"scopeName": "text.nblk",
+	"comment": "Colours what the parser reads as markup, and nothing else: prose stays plain.",
+	"patterns": [
+		{ "include": "#raw" },
+		{ "include": "#line-escape" },
+		{ "include": "#row" },
+		{ "include": "#table" },
+		{ "include": "#line-align" },
+		{ "include": "#inline" }
+	],
+	"repository": {
+		"raw": {
+			"comment": "Backticks up to a run of exactly as many. Nothing inside is markup; an unclosed one runs to the end of the document.",
+			"name": "markup.inline.raw.string.nblk",
+			"begin": "(`+)",
+			"end": "(?<!`)\\1(?!`)"
+		},
+		"escape": {
+			"comment": "Escapes that work anywhere.",
+			"name": "constant.character.escape.nblk",
+			"match": "\\\\[\\\\:`]"
+		},
+		"line-escape": {
+			"comment": "A marker escaped at the start of a line is text.",
+			"name": "constant.character.escape.nblk",
+			"match": "^\\\\[<=>^~]"
+		},
+		"line-align": {
+			"comment": "An alignment marker at the start of a line opens a block.",
+			"name": "keyword.control.alignment.nblk",
+			"match": "^[<=>]"
+		},
+		"cluster": {
+			"comment": "A colon followed by decoration characters. A backslash right after one escapes a decoration character and ends the cluster.",
+			"match": "(:[+\\-!%*@:]+)(\\\\[+\\-!%*@])?",
+			"captures": {
+				"1": { "name": "keyword.other.decoration.nblk" },
+				"2": { "name": "constant.character.escape.nblk" }
+			}
+		},
+		"custom": {
+			"comment": "From a cluster that marks a run as custom to the next that unmarks it (another @, or a reset), or to the end of the line. The text is the payload, such as a URL.",
+			"begin": "(:[+\\-!%*]*@[+\\-!%*]*)",
+			"beginCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
+			"end": "(:[+\\-!%*]*[@:][+\\-!%*@:]*)|$",
+			"endCaptures": { "1": { "name": "keyword.other.decoration.nblk" } },
+			"contentName": "markup.underline.link.nblk string.other.link.nblk",
+			"patterns": [
+				{ "include": "#escape" },
+				{ "include": "#raw" },
+				{ "include": "#cluster" }
+			]
+		},
+		"inline": {
+			"patterns": [
+				{ "include": "#escape" },
+				{ "include": "#raw" },
+				{ "include": "#custom" },
+				{ "include": "#cluster" }
+			]
+		},
+		"cell-escape": {
+			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers.",
+			"patterns": [
+				{ "name": "constant.character.escape.nblk", "match": "\\\\\\^" },
+				{ "name": "constant.character.escape.nblk", "match": "(?<=\\^)\\\\[<=>~]" }
+			]
+		},
+		"separator": {
+			"comment": "A ^ between cells, and the marker that aligns the next cell.",
+			"match": "(\\^)([<=>])?",
+			"captures": {
+				"1": { "name": "keyword.control.row.nblk" },
+				"2": { "name": "keyword.control.alignment.nblk" }
+			}
+		},
+		"row": {
+			"comment": "From a ^ at the start of a line to a ^ that ends a line. A cell can span lines.",
+			"begin": "^([<=>])?(\\^)([<=>])?",
+			"beginCaptures": {
+				"1": { "name": "keyword.control.alignment.nblk" },
+				"2": { "name": "keyword.control.row.nblk" },
+				"3": { "name": "keyword.control.alignment.nblk" }
+			},
+			"end": "(\\^)$",
+			"endCaptures": { "1": { "name": "keyword.control.row.nblk" } },
+			"patterns": [
+				{ "include": "#raw" },
+				{ "include": "#cell-escape" },
+				{ "include": "#cell-table" },
+				{ "include": "#separator" },
+				{ "include": "#inline" }
+			]
+		},
+		"table-body": {
+			"patterns": [
+				{ "include": "#raw" },
+				{ "name": "constant.character.escape.nblk", "match": "^\\\\[<=>^~]" },
+				{ "include": "#cell-escape" },
+				{ "name": "keyword.control.alignment.nblk", "match": "^[<=>]" },
+				{ "include": "#separator" },
+				{ "include": "#inline" }
+			]
+		},
+		"table": {
+			"comment": "From a ~ at the start of a line to a ~ at the start of a line.",
+			"begin": "^([<=>])?(~)",
+			"beginCaptures": {
+				"1": { "name": "keyword.control.alignment.nblk" },
+				"2": { "name": "keyword.control.table.nblk" }
+			},
+			"end": "^(~)",
+			"endCaptures": { "1": { "name": "keyword.control.table.nblk" } },
+			"patterns": [{ "include": "#table-body" }]
+		},
+		"cell-table": {
+			"comment": "Inside a row, a ~ opens a table at the head of a cell or at the start of one of its lines.",
+			"begin": "(?:(?<=\\^)|(?<=\\^[<=>])|^)(~)",
+			"beginCaptures": { "1": { "name": "keyword.control.table.nblk" } },
+			"end": "^(~)",
+			"endCaptures": { "1": { "name": "keyword.control.table.nblk" } },
+			"patterns": [{ "include": "#table-body" }]
+		}
+	}
+}

@@ -1,0 +1,5 @@
+node_modules
+*.vsix
+.env
+# Copied from ../grammar by npm run sync-grammar.
+syntaxes/
