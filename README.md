@@ -28,22 +28,19 @@ with. There are two tests:
 - **Agreement with the parser**: the characters coloured as markup must be
   the ones the parser reads as markup. The sources are natural_block's grid:
   each pair of markup characters, written in each context. The parser's
-  answer is in `grammar/tests/markup.txt`, in the shape of natural_block's
-  grid files.
+  answer is `grammar/tests/markup.txt`, a copy of natural_block's
+  `test/grid/markup.txt`.
 - **Pinned colours**: the samples in `grammar/tests/samples.json` are
   compared with the colours kept in `grammar/tests/shapes.txt`.
 
 If a change to the grammar changes the colours on purpose, read the diff,
 then regenerate `shapes.txt` with `npm run update`.
 
-When the syntax changes, regenerate the parser's answer. This needs Dart and
-natural_block:
+When the syntax changes, regenerate the table in natural_block with
+`dart run tool/update_grid.dart`, then copy it here. natural_block has to be
+checked out beside this repository:
 
 ```
-cd grammar/tests/oracle
-dart pub get
-dart run bin/markup.dart
+cd grammar
+npm run sync-markup
 ```
-
-To use a natural_block that is not on pub.dev yet, point to a local copy
-with `pubspec_overrides.yaml`.

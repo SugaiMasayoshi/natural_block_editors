@@ -1,9 +1,9 @@
-// Checks the grammar against the parser. markup.txt holds the parser's answer
-// in the shape of natural_block's grid: for each context, which characters of
-// each pair's source are markup. This test reads the tokens and contexts from
-// that file, writes the same text from the grammar's colours, and compares.
-// When the syntax changes, regenerate markup.txt with the Dart script in
-// oracle/.
+// Checks the grammar against the parser. markup.txt is natural_block's
+// test/grid/markup.txt: for each grid context, which characters of each pair's
+// source the parser reads as markup. This test reads the tokens and contexts
+// from that file, writes the same text from the grammar's colours, and
+// compares. When the syntax changes, copy the new table with
+// `npm run sync-markup`.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -67,7 +67,7 @@ test('the grammar colours what the parser reads as markup', () => {
     written(),
     expected,
     'a pair is coloured differently than the parser reads it. If the syntax ' +
-      'changed, regenerate markup.txt with the Dart script in oracle/; ' +
+      'changed, copy natural_block\'s table with npm run sync-markup; ' +
       'otherwise fix the grammar.',
   );
 });

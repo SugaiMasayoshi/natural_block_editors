@@ -1,4 +1,0 @@
-.dart_tool/
-# A path to a local natural_block, until the version the oracle needs is on pub.dev.
-pubspec_overrides.yaml
-pubspec.lock

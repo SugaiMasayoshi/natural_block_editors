@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/",
-    "update": "node tests/update.mjs"
+    "update": "node tests/update.mjs",
+    "sync-markup": "node scripts/sync-markup.mjs"
   },
   "devDependencies": {
     "vscode-oniguruma": "^2.0.1",

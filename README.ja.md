@@ -26,21 +26,19 @@ VS Code が色付けに使っている TextMate のエンジン、vscode-textmat
 
 - **パーサとの一致**: 記号の色が付いた文字が、パーサが記号として読む文字と一致するかを
   確かめます。入力は natural_block のグリッドと同じで、記号の文字の組を、それぞれの文脈に
-  書いたものです。パーサの答えは `grammar/tests/markup.txt` に、natural_block の
-  グリッドと同じ形で入っています。
+  書いたものです。パーサの答えは `grammar/tests/markup.txt` で、natural_block の
+  `test/grid/markup.txt` を写したものです。
 - **見た目の固定**: `grammar/tests/samples.json` の例の色付けを、
   `grammar/tests/shapes.txt` に残した結果と比べます。
 
 文法を変えて色付けが変わるのが意図どおりなら、差分を読んでから `npm run update` で
 `shapes.txt` を作り直します。
 
-記法を変えたときは、パーサの答えを作り直します。Dart と natural_block が要ります。
+記法を変えたときは、natural_block の側で `dart run tool/update_grid.dart` を実行して
+表を作り直し、それをこちらに写します。natural_block のリポジトリが、このリポジトリと
+同じフォルダに並んでいる必要があります。
 
 ```
-cd grammar/tests/oracle
-dart pub get
-dart run bin/markup.dart
+cd grammar
+npm run sync-markup
 ```
-
-pub.dev にまだない版の natural_block を使うときは、`pubspec_overrides.yaml` で手元の
-natural_block を指します。

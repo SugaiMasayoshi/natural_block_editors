@@ -1,9 +1,0 @@
-name: nblk_grammar_oracle
-description: Writes which characters the natural_block parser reads as markup.
-publish_to: none
-
-environment:
-  sdk: ^3.13.0
-
-dependencies:
-  natural_block: ^0.2.0
