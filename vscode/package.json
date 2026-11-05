@@ -46,6 +46,10 @@
         "extensions": [
           ".nblk"
         ],
+        "icon": {
+          "light": "./icon.png",
+          "dark": "./icon.png"
+        },
         "configuration": "./language-configuration.json"
       }
     ],
