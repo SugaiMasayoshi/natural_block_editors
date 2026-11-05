@@ -1,6 +1,7 @@
 {
   "name": "natural-block",
   "displayName": "natural_block",
+  "publisher": "sugaimasayoshi",
   "description": "Syntax highlighting for natural_block, a markup language that leaves ordinary prose alone.",
   "icon": "icon.png",
   "version": "0.1.0",
