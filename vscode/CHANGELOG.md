@@ -1,3 +1,3 @@
-## 0.0.1
+## 0.1.0
 
-- Initial version: `.nblk` files are recognised as natural_block.
+- Initial release: syntax highlighting for `.nblk` files.
