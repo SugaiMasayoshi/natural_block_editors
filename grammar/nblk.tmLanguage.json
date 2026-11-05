@@ -35,7 +35,7 @@
 			"match": "^\\\\[<=>^~]"
 		},
 		"cell-escape": {
-			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers.",
+			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers; at the start of a line in a cell, so does ~.",
 			"patterns": [
 				{
 					"name": "constant.character.escape.nblk",
@@ -44,6 +44,10 @@
 				{
 					"name": "constant.character.escape.nblk",
 					"match": "(?<=\\^)\\\\[<=>~]"
+				},
+				{
+					"name": "constant.character.escape.nblk",
+					"match": "^\\\\~"
 				}
 			]
 		},
@@ -124,7 +128,17 @@
 			"comment": "Backticks up to a run of exactly as many. Nothing inside is markup; an unclosed one runs to the end of the document.",
 			"name": "markup.inline.raw.string.nblk",
 			"begin": "(`+)",
-			"end": "(?<!`)\\1(?!`)"
+			"beginCaptures": {
+				"1": {
+					"name": "punctuation.definition.raw.nblk"
+				}
+			},
+			"end": "(?<!`)\\1(?!`)",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.raw.nblk"
+				}
+			}
 		},
 		"row": {
 			"comment": "From a ^ at the start of a line to a ^ that ends a line. A cell can span lines.",
@@ -208,19 +222,75 @@
 			]
 		},
 		"table-body": {
-			"comment": "A table's rows; a line may leave out its opening ^.",
+			"comment": "A table's rows. Each is a range, so a line that goes on with a row left open is part of a cell, not a row of its own.",
+			"patterns": [
+				{
+					"include": "#table-first-row"
+				},
+				{
+					"include": "#table-row"
+				}
+			]
+		},
+		"table-first-row": {
+			"comment": "A row written on the line of the opening ~. \\G is where that ~ ended. A ~ here is text, so only the alignment markers and ^ escape.",
+			"begin": "\\G(?!$)(?:(\\\\[<=>^])|(\\^)?([<=>])?)",
+			"beginCaptures": {
+				"1": {
+					"name": "constant.character.escape.nblk"
+				},
+				"2": {
+					"name": "keyword.control.row.nblk"
+				},
+				"3": {
+					"name": "keyword.control.alignment.nblk"
+				}
+			},
+			"end": "(\\^)$|^(?=~)",
+			"endCaptures": {
+				"1": {
+					"name": "keyword.control.row.nblk"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#table-cells"
+				}
+			]
+		},
+		"table-row": {
+			"comment": "A row from the start of a line, which may leave out its opening ^, to a ^ that ends a line, or to the line that closes the table. A blank line between rows is nothing.",
+			"begin": "^(?!~|$)(?:(\\\\[<=>^~])|(\\^)?([<=>])?)",
+			"beginCaptures": {
+				"1": {
+					"name": "constant.character.escape.nblk"
+				},
+				"2": {
+					"name": "keyword.control.row.nblk"
+				},
+				"3": {
+					"name": "keyword.control.alignment.nblk"
+				}
+			},
+			"end": "(\\^)$|^(?=~)",
+			"endCaptures": {
+				"1": {
+					"name": "keyword.control.row.nblk"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#table-cells"
+				}
+			]
+		},
+		"table-cells": {
 			"patterns": [
 				{
 					"include": "#raw"
 				},
 				{
-					"include": "#line-escape"
-				},
-				{
 					"include": "#cell-escape"
-				},
-				{
-					"include": "#line-align"
 				},
 				{
 					"include": "#separator"

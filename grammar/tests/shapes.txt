@@ -11,11 +11,11 @@
 ---- ":@https://example.com:@ を参照"
   ":@https://example.com:@ を参照"  ":@"=keyword.other.decoration.nblk  "https://example.com"=markup.inline.raw.string.custom.nblk  ":@"=keyword.other.decoration.nblk
 ---- "比較は`a == b`です"
-  "比較は`a == b`です"  "`"=markup.inline.raw.string.nblk  "a == b"=markup.inline.raw.string.nblk  "`"=markup.inline.raw.string.nblk
+  "比較は`a == b`です"  "`"=punctuation.definition.raw.nblk  "a == b"=markup.inline.raw.string.nblk  "`"=punctuation.definition.raw.nblk
 ---- "`\ncat a | grep ^ ~ :!\n`"
-  "`"  "`"=markup.inline.raw.string.nblk
+  "`"  "`"=punctuation.definition.raw.nblk
   "cat a | grep ^ ~ :!"  "cat a | grep ^ ~ :!"=markup.inline.raw.string.nblk
-  "`"  "`"=markup.inline.raw.string.nblk
+  "`"  "`"=punctuation.definition.raw.nblk
 ---- "^左^^右^"
   "^左^^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
 ---- "=^A^B^>C^"

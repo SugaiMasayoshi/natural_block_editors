@@ -2,43 +2,25 @@
 // VS Code would apply them: every line, then each token that is not plain
 // text with the scope it ends up in.
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import textmate from 'vscode-textmate';
-import oniguruma from 'vscode-oniguruma';
+
+import { tokensOf } from './grammar.mjs';
 
 const here = new URL('.', import.meta.url);
-const require = createRequire(import.meta.url);
-
-await oniguruma.loadWASM(
-  readFileSync(require.resolve('vscode-oniguruma/release/onig.wasm')).buffer,
-);
-
-const registry = new textmate.Registry({
-  onigLib: Promise.resolve({
-    createOnigScanner: (patterns) => new oniguruma.OnigScanner(patterns),
-    createOnigString: (text) => new oniguruma.OnigString(text),
-  }),
-  loadGrammar: async () => {
-    const path = new URL('../nblk.tmLanguage.json', here);
-    return textmate.parseRawGrammar(readFileSync(path, 'utf8'), path.pathname);
-  },
-});
-const grammar = await registry.loadGrammar('text.nblk');
 
 function shape(sample) {
   const out = [`---- ${JSON.stringify(sample)}`];
-  let state = textmate.INITIAL;
+  const tokens = tokensOf(sample);
+  let offset = 0;
   for (const line of sample.split('\n')) {
-    const { tokens, ruleStack } = grammar.tokenizeLine(line, state);
-    state = ruleStack;
+    const end = offset + line.length;
     const coloured = tokens
-      .map((token) => ({
-        text: line.substring(token.startIndex, token.endIndex),
-        scope: token.scopes[token.scopes.length - 1],
-      }))
+      .filter((t) => t.start >= offset && t.start < Math.max(end, offset + 1))
+      .filter((t) => t.text !== '')
+      .map((t) => ({ text: t.text, scope: t.scopes[t.scopes.length - 1] }))
       .filter(({ scope }) => scope !== 'text.nblk')
       .map(({ text, scope }) => `${JSON.stringify(text)}=${scope}`);
     out.push(`  ${JSON.stringify(line)}${coloured.map((c) => `  ${c}`).join('')}`);
+    offset = end + 1;
   }
   return out.join('\n');
 }
