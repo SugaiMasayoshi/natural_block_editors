@@ -14,3 +14,5 @@ glance which symbols take effect and which are plain text:
 
 Prose stays plain. `C++`, `100%`, `a > b`, `10~20` and `2^10` in the middle
 of a line get no colour, because natural_block reads them as text.
+
+The colours follow natural_block 0.2.0 and later.
