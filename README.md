@@ -28,7 +28,8 @@ with. There are two tests:
 - **Agreement with the parser**: the characters coloured as markup must be
   the ones the parser reads as markup. The sources are natural_block's grid:
   each pair of markup characters, written in each context. The parser's
-  answer is in `grammar/tests/markup.json`.
+  answer is in `grammar/tests/markup.txt`, in the shape of natural_block's
+  grid files.
 - **Pinned colours**: the samples in `grammar/tests/samples.json` are
   compared with the colours kept in `grammar/tests/shapes.txt`.
 

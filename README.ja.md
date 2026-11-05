@@ -26,7 +26,8 @@ VS Code が色付けに使っている TextMate のエンジン、vscode-textmat
 
 - **パーサとの一致**: 記号の色が付いた文字が、パーサが記号として読む文字と一致するかを
   確かめます。入力は natural_block のグリッドと同じで、記号の文字の組を、それぞれの文脈に
-  書いたものです。パーサの答えは `grammar/tests/markup.json` に入っています。
+  書いたものです。パーサの答えは `grammar/tests/markup.txt` に、natural_block の
+  グリッドと同じ形で入っています。
 - **見た目の固定**: `grammar/tests/samples.json` の例の色付けを、
   `grammar/tests/shapes.txt` に残した結果と比べます。
 

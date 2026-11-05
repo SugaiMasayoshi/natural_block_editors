@@ -1,13 +1,17 @@
-// Writes ../markup.json: for every grid source, the characters the parser
-// reads as markup. A character is text when writing a letter no source holds
-// in its place, then writing the character back over that letter in the tree,
-// gives the same tree; anything else is markup. Comparing whole trees, text
-// included, keeps a coincidence such as `\`` and `b`` both leaving one
-// character of text from passing for plain text. Line breaks are left out:
-// they are text, but swapping one for a letter always moves lines.
+// Writes ../markup.txt: for every grid source, which characters the parser
+// reads as markup, in the shape of natural_block's grid files. The grammar
+// test writes the same text from the grammar's colours and compares.
 //
-// The sources are natural_block's own grid: one pair of characters in each
-// context it tells apart, the same pairs its parser tests pin.
+// Each source is one pair of characters after a context's prefix, the same
+// pairs natural_block's parser grid pins. Under a context, a line such as
+// `m..m_` marks each character of the source: `m` markup, `.` text and `_` a
+// line break, which is text but cannot be tried. The pairs that share a line
+// are listed under it.
+//
+// A character is text when writing a letter no source holds in its place, then
+// that character back over the letter in the tree, gives the same tree.
+// Comparing whole trees, text included, keeps a coincidence such as `\`` and
+// `b`` both leaving one character of text from passing for plain text.
 //
 //   dart run bin/markup.dart
 import 'dart:convert';
@@ -15,7 +19,20 @@ import 'dart:io';
 
 import 'package:natural_block/natural_block.dart';
 
-const _tokens = ['b', '^', '~', '`', ':', '!', r'\', '\n', '<'];
+const _tokens = {
+  'b': 'b',
+  '^': '^',
+  '~': '~',
+  '`': '`',
+  ':': ':',
+  '!': '!',
+  r'\': r'\',
+  'N': '\n',
+  '<': '<',
+};
+
+/// What a pair ends with when it is shown as `E`: the end of the document.
+const _end = MapEntry('E', '');
 
 const _contexts = {
   'document': '',
@@ -36,35 +53,44 @@ const _probe = 'Z';
 
 String _treeOf(String source) => NaturalBlockParser.parse(source).toString();
 
-List<int> _markup(String source) {
-  final tree = _treeOf(source);
-  return [
+bool _isMarkup(String source, int i) =>
+    _treeOf(source.replaceRange(i, i + 1, _probe))
+        .replaceAll(_probe, source[i]) !=
+    _treeOf(source);
+
+String _mask(String source) {
+  final marks = [
     for (var i = 0; i < source.length; i++)
-      if (source[i] != '\n' &&
-          _treeOf(source.replaceRange(i, i + 1, _probe))
-                  .replaceAll(_probe, source[i]) !=
-              tree)
-        i,
+      source[i] == '\n' ? '_' : (_isMarkup(source, i) ? 'm' : '.'),
   ];
+  // Trying the first backslash of `\\` leaves a backslash either way, so only
+  // the second is found; the pair is one escape.
+  for (var i = 1; i < source.length; i++) {
+    if (marks[i] == 'm' && source[i] == r'\' && source[i - 1] == r'\') {
+      marks[i - 1] = 'm';
+    }
+  }
+  return marks.join();
 }
 
 void main() {
-  final cases = <Map<String, Object>>[];
-  for (final MapEntry(key: context, value: prefix) in _contexts.entries) {
-    for (final x in _tokens) {
-      for (final y in [..._tokens, '']) {
-        final source = '$prefix$x$y';
-        cases.add({
-          'context': context,
-          'source': source,
-          'markup': _markup(source),
-        });
+  final out = StringBuffer('# tokens: ${_tokens.keys.join(' ')}\n');
+  for (final MapEntry(key: name, value: prefix) in _contexts.entries) {
+    out.writeln('# context: $name ${jsonEncode(prefix)}');
+    final groups = <String, List<String>>{};
+    for (final x in _tokens.entries) {
+      for (final y in [..._tokens.entries, _end]) {
+        final mask = _mask('$prefix${x.value}${y.value}');
+        groups.putIfAbsent(mask, () => []).add('${x.key}${y.key}');
       }
     }
+    for (final MapEntry(key: mask, value: pairs) in groups.entries) {
+      out
+        ..writeln(mask)
+        ..writeln('    ${pairs.join('  ')}');
+    }
   }
-  final out = File.fromUri(Platform.script.resolve('../../markup.json'));
-  out.writeAsStringSync(
-    '${const JsonEncoder.withIndent(' ').convert(cases)}\n',
-  );
-  print('wrote ${cases.length} cases to ${out.path}');
+  final file = File.fromUri(Platform.script.resolve('../../markup.txt'));
+  file.writeAsStringSync(out.toString());
+  print('wrote ${file.path}');
 }
