@@ -6,12 +6,13 @@ Editor support for [natural_block](https://github.com/SugaiMasayoshi/natural_blo
 files (`.nblk`).
 
 - `grammar/`: the TextMate grammar, the same for every editor.
-- `vscode/`: the extension for VS Code (and Open VSX).
+- `vscode/`: the VS Code extension. It is also published to Open VSX, so it
+  works in Cursor and VSCodium too.
 
 ## Try the VS Code extension
 
-Open the extension's folder in VS Code and press F5. The grammar is copied
-into the extension and a window with the extension loaded opens.
+Open the `vscode/` folder in VS Code and press F5. The grammar is copied into
+the extension and a window with the extension loaded opens.
 
 ## Grammar tests
 
@@ -21,12 +22,13 @@ npm install
 npm test
 ```
 
-The grammar is checked with the same engine VS Code uses, in two tests:
+The grammar runs in vscode-textmate, the TextMate engine VS Code colours
+with. There are two tests:
 
-- **Agreement with the parser**: on the same sources as natural_block's grid
-  (each pair of markup characters, written in each context), the characters
-  coloured as markup must be the ones the parser reads as markup. The
-  parser's answer is in `grammar/tests/markup.json`.
+- **Agreement with the parser**: the characters coloured as markup must be
+  the ones the parser reads as markup. The sources are natural_block's grid:
+  each pair of markup characters, written in each context. The parser's
+  answer is in `grammar/tests/markup.json`.
 - **Pinned colours**: the samples in `grammar/tests/samples.json` are
   compared with the colours kept in `grammar/tests/shapes.txt`.
 

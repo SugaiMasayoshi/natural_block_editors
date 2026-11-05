@@ -5,13 +5,13 @@
 [natural_block](https://github.com/SugaiMasayoshi/natural_block) の `.nblk` ファイルを、
 エディタで書きやすくするためのものです。
 
-- `grammar/`: TextMate の文法。どのエディタでも同じものを使います。
-- `vscode/`: VS Code(と Open VSX)向けの拡張。
+- `grammar/`: TextMate の文法です。どのエディタでも同じものを使います。
+- `vscode/`: VS Code の拡張です。Open VSX にも出すので、Cursor や VSCodium でも使えます。
 
 ## VS Code の拡張を試す
 
-拡張のフォルダを VS Code で開き、F5 を押します。文法が拡張の中に写され、拡張を入れた
-ウィンドウが開きます。
+`vscode/` のフォルダを VS Code で開き、F5 を押します。文法が拡張の中に写され、拡張を
+入れたウィンドウが開きます。
 
 ## 文法のテスト
 
@@ -21,11 +21,12 @@ npm install
 npm test
 ```
 
-文法を、VS Code と同じエンジンで色付けして確かめます。テストは2つあります。
+VS Code が色付けに使っている TextMate のエンジン、vscode-textmate で文法を動かして
+確かめます。テストは2つあります。
 
-- **パーサとの一致**: natural_block のグリッドと同じ入力(記号の文字の組を、それぞれの
-  文脈に書いたもの)で、記号の色が付いた文字が、パーサが記号として読む文字と一致するかを
-  確かめます。パーサの答えは `grammar/tests/markup.json` に入っています。
+- **パーサとの一致**: 記号の色が付いた文字が、パーサが記号として読む文字と一致するかを
+  確かめます。入力は natural_block のグリッドと同じで、記号の文字の組を、それぞれの文脈に
+  書いたものです。パーサの答えは `grammar/tests/markup.json` に入っています。
 - **見た目の固定**: `grammar/tests/samples.json` の例の色付けを、
   `grammar/tests/shapes.txt` に残した結果と比べます。
 
