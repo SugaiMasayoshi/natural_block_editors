@@ -51,18 +51,20 @@ const _contexts = {
 /// A letter no grid source holds, written where a character is tried.
 const _probe = 'Z';
 
-String _treeOf(String source) => NaturalBlockParser.parse(source).toString();
-
-bool _isMarkup(String source, int i) =>
-    _treeOf(source.replaceRange(i, i + 1, _probe))
-        .replaceAll(_probe, source[i]) !=
-    _treeOf(source);
-
 String _mask(String source) {
-  final marks = [
-    for (var i = 0; i < source.length; i++)
-      source[i] == '\n' ? '_' : (_isMarkup(source, i) ? 'm' : '.'),
-  ];
+  final tree = NaturalBlockParser.parse(source).toString();
+  final marks = <String>[];
+  for (var i = 0; i < source.length; i++) {
+    if (source[i] == '\n') {
+      marks.add('_');
+      continue;
+    }
+    final tried = NaturalBlockParser.parse(
+      source.replaceRange(i, i + 1, _probe),
+    ).toString();
+    final isText = tried.replaceAll(_probe, source[i]) == tree;
+    marks.add(isText ? '.' : 'm');
+  }
   // Trying the first backslash of `\\` leaves a backslash either way, so only
   // the second is found; the pair is one escape.
   for (var i = 1; i < source.length; i++) {
