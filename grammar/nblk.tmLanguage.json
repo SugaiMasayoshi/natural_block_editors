@@ -11,6 +11,9 @@
 			"include": "#line-escape"
 		},
 		{
+			"include": "#spacer"
+		},
+		{
 			"include": "#row"
 		},
 		{
@@ -30,9 +33,35 @@
 			"match": "\\\\[\\\\:`]"
 		},
 		"line-escape": {
-			"comment": "A marker escaped at the start of a line is text.",
-			"name": "constant.character.escape.nblk",
-			"match": "^\\\\[<=>^~]"
+			"comment": "A marker escaped at the start of a line is text, and so is a line of | alone.",
+			"patterns": [
+				{
+					"name": "constant.character.escape.nblk",
+					"match": "^\\\\[<=>^~]"
+				},
+				{
+					"name": "constant.character.escape.nblk",
+					"match": "^\\\\\\|+(?= *$)"
+				}
+			]
+		},
+		"spacer": {
+			"comment": "A line of | alone, spaces after it aside: space that shares out the height left over.",
+			"name": "keyword.control.spacer.nblk",
+			"match": "^\\|+(?= *$)"
+		},
+		"cell-spacer": {
+			"comment": "In a row's cell, a spacer also stands at the head of the cell, and may end at the ^ that closes it. Not in a table's cell.",
+			"patterns": [
+				{
+					"name": "keyword.control.spacer.nblk",
+					"match": "(?:(?<=\\^)|(?<=\\^[<=>])|^)\\|+(?= *(?:$|\\^))"
+				},
+				{
+					"name": "constant.character.escape.nblk",
+					"match": "(?:(?<=\\^)|(?<=\\^[<=>])|^)\\\\\\|+(?= *(?:$|\\^))"
+				}
+			]
 		},
 		"cell-escape": {
 			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers; at the start of a line in a cell, so does ~.",
@@ -163,6 +192,9 @@
 			"patterns": [
 				{
 					"include": "#raw"
+				},
+				{
+					"include": "#cell-spacer"
 				},
 				{
 					"include": "#cell-escape"

@@ -63,3 +63,20 @@
   "\\<a^b^"  "\\<"=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
   "^\\=c^d^"  "^"=keyword.control.row.nblk  "\\="=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
   "~"  "~"=keyword.control.table.nblk
+---- "|\n=タイトル\n||\n>出典"
+  "|"  "|"=keyword.control.spacer.nblk
+  "=タイトル"  "="=keyword.control.alignment.nblk
+  "||"  "||"=keyword.control.spacer.nblk
+  ">出典"  ">"=keyword.control.alignment.nblk
+---- "^画像^|\n説明\n|^"
+  "^画像^|"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "|"=keyword.control.spacer.nblk
+  "説明"
+  "|^"  "|"=keyword.control.spacer.nblk  "^"=keyword.control.row.nblk
+---- "\\|\n|本文\na | b"
+  "\\|"  "\\|"=constant.character.escape.nblk
+  "|本文"
+  "a | b"
+---- "~\n^|^\n~"
+  "~"  "~"=keyword.control.table.nblk
+  "^|^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+  "~"  "~"=keyword.control.table.nblk
