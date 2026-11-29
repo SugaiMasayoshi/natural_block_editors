@@ -71,7 +71,7 @@
 			]
 		},
 		"cell-escape": {
-			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell, so do the markers; a ~ that would stand alone escapes at the head of a cell or the start of a line.",
+			"comment": "Inside a row or a table, ^ escapes anywhere; at the head of a cell or the start of a line, so do the markers, and a ~ that would stand alone.",
 			"patterns": [
 				{
 					"name": "constant.character.escape.nblk",
@@ -79,7 +79,7 @@
 				},
 				{
 					"name": "constant.character.escape.nblk",
-					"match": "(?<=\\^)\\\\[<=>]"
+					"match": "(?:(?<=\\^)|^)\\\\[<=>]"
 				},
 				{
 					"name": "constant.character.escape.nblk",
