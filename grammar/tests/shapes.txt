@@ -12,10 +12,10 @@
   ":@https://example.com:@ を参照"  ":@"=keyword.other.decoration.nblk  "https://example.com"=markup.inline.raw.string.custom.nblk  ":@"=keyword.other.decoration.nblk
 ---- "比較は`a == b`です"
   "比較は`a == b`です"  "`"=punctuation.definition.raw.nblk  "a == b"=markup.inline.raw.string.nblk  "`"=punctuation.definition.raw.nblk
----- "`\ncat a | grep ^ ~ :!\n`"
-  "`"  "`"=punctuation.definition.raw.nblk
+---- "```\ncat a | grep ^ ~ :!\n```"
+  "```"  "```"=punctuation.definition.raw.nblk
   "cat a | grep ^ ~ :!"  "cat a | grep ^ ~ :!"=markup.inline.raw.string.nblk
-  "`"  "`"=punctuation.definition.raw.nblk
+  "```"  "```"=punctuation.definition.raw.nblk
 ---- "^左^^右^"
   "^左^^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
 ---- "=^A^B^>C^"
@@ -34,17 +34,19 @@
   "^A^B^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
   "~"  "~"=keyword.control.table.nblk
   "^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
----- "^~\n^A^B^\n~^右^"
+---- "^~\n^A^B^\n~\n^右^"
   "^~"  "^"=keyword.control.row.nblk  "~"=keyword.control.table.nblk
   "^A^B^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
-  "~^右^"  "~"=keyword.control.table.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
----- "^<~\n^A^\n~^右^"
+  "~"  "~"=keyword.control.table.nblk
+  "^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "^<~\n^A^\n~\n^右^"
   "^<~"  "^"=keyword.control.row.nblk  "<"=keyword.control.alignment.nblk  "~"=keyword.control.table.nblk
   "^A^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
-  "~^右^"  "~"=keyword.control.table.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
----- "\\^行頭のエスケープ\n\\~ も\n途中の \\^ と \\: と \\`"
+  "~"  "~"=keyword.control.table.nblk
+  "^右^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "\\^行頭のエスケープ\n\\~\n途中の \\^ と \\: と \\`"
   "\\^行頭のエスケープ"  "\\^"=constant.character.escape.nblk
-  "\\~ も"  "\\~"=constant.character.escape.nblk
+  "\\~"  "\\~"=constant.character.escape.nblk
   "途中の \\^ と \\: と \\`"  "\\:"=constant.character.escape.nblk  "\\`"=constant.character.escape.nblk
 ---- ":---\\%off"
   ":---\\%off"  ":---"=keyword.other.decoration.nblk  "\\%"=constant.character.escape.nblk
@@ -56,8 +58,9 @@
   "=^\\=a^b^"  "="=keyword.control.alignment.nblk  "^"=keyword.control.row.nblk  "\\="=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
 ---- "^a^\\>b^"
   "^a^\\>b^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "\\>"=constant.character.escape.nblk  "^"=keyword.control.row.nblk
----- "^\\~a^b^"
-  "^\\~a^b^"  "^"=keyword.control.row.nblk  "\\~"=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
+---- "^\\~\na^b^"
+  "^\\~"  "^"=keyword.control.row.nblk  "\\~"=constant.character.escape.nblk
+  "a^b^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
 ---- "~\n\\<a^b^\n^\\=c^d^\n~"
   "~"  "~"=keyword.control.table.nblk
   "\\<a^b^"  "\\<"=constant.character.escape.nblk  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
@@ -68,10 +71,11 @@
   "=タイトル"  "="=keyword.control.alignment.nblk
   "||"  "||"=keyword.control.spacer.nblk
   ">出典"  ">"=keyword.control.alignment.nblk
----- "^画像^|\n説明\n|^"
+---- "^画像^|\n説明\n|\n^"
   "^画像^|"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk  "|"=keyword.control.spacer.nblk
   "説明"
-  "|^"  "|"=keyword.control.spacer.nblk  "^"=keyword.control.row.nblk
+  "|"  "|"=keyword.control.spacer.nblk
+  "^"  "^"=keyword.control.row.nblk
 ---- "\\|\n|本文\na | b"
   "\\|"  "\\|"=constant.character.escape.nblk
   "|本文"
@@ -80,3 +84,21 @@
   "~"  "~"=keyword.control.table.nblk
   "^|^"  "^"=keyword.control.row.nblk  "^"=keyword.control.row.nblk
   "~"  "~"=keyword.control.table.nblk
+---- "`閉じ忘れは行末まで\n次の行"
+  "`閉じ忘れは行末まで"  "`"=punctuation.definition.raw.nblk  "閉じ忘れは行末まで"=markup.inline.raw.string.nblk
+  "次の行"
+---- ":+```dart\nfinal a = 1;\n```"
+  ":+```dart"  ":+"=keyword.other.decoration.nblk  "```"=punctuation.definition.raw.nblk  "dart"=markup.inline.raw.string.nblk
+  "final a = 1;"  "final a = 1;"=markup.inline.raw.string.nblk
+  "```"  "```"=punctuation.definition.raw.nblk
+---- "``\n2つのフェンスは行の中のコード"
+  "``"  "``"=punctuation.definition.raw.nblk
+  "2つのフェンスは行の中のコード"
+---- "~/.bashrc と ~ 約100円"
+  "~/.bashrc と ~ 約100円"
+---- "|  \n後ろに空白のある | は文字"
+  "|  "
+  "後ろに空白のある | は文字"
+---- "^説明\n|^"
+  "^説明"  "^"=keyword.control.row.nblk
+  "|^"  "^"=keyword.control.row.nblk
