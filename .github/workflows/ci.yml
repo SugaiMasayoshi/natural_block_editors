@@ -6,15 +6,24 @@ on:
   pull_request:
 
 jobs:
-  grammar:
+  parser:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: grammar
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
-      - run: npm ci
-      - run: npm test
+          path: natural_block_editors
+      - uses: actions/checkout@v5
+        with:
+          repository: SugaiMasayoshi/natural_block
+          path: natural_block
+      - uses: dart-lang/setup-dart@v1
+      - name: Use the natural_block checkout
+        working-directory: natural_block_editors/parser
+        run: |
+          printf 'dependency_overrides:\n  natural_block:\n    path: ../../natural_block\n' > pubspec_overrides.yaml
+      - working-directory: natural_block_editors/parser
+        run: dart pub get
+      - working-directory: natural_block_editors/parser
+        run: dart test
+      - working-directory: natural_block_editors/parser
+        run: dart compile js -O2 -o ../vscode/out/parser.js web/marks.dart

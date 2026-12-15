@@ -1,0 +1,12 @@
+name: natural_block_marks
+description: natural_block's parser, compiled to JavaScript for the VS Code extension.
+publish_to: none
+
+environment:
+  sdk: ^3.13.1
+
+dependencies:
+  natural_block: ^0.4.0
+
+dev_dependencies:
+  test: ^1.26.0

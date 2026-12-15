@@ -15,7 +15,7 @@
     "url": "https://github.com/SugaiMasayoshi/natural_block_editors"
   },
   "engines": {
-    "vscode": "^1.80.0"
+    "vscode": "^1.100.0"
   },
   "categories": [
     "Programming Languages"
@@ -27,14 +27,15 @@
     "syntax highlighting"
   ],
   "scripts": {
-    "sync-grammar": "node scripts/sync-grammar.mjs",
-    "vscode:prepublish": "npm run sync-grammar"
+    "build-parser": "cd ../parser && dart pub get && dart compile js -O2 -o ../vscode/out/parser.js web/marks.dart",
+    "vscode:prepublish": "npm run build-parser"
   },
   "contributes": {
     "configurationDefaults": {
       "[nblk]": {
         "editor.unicodeHighlight.ambiguousCharacters": false,
-        "editor.unicodeHighlight.invisibleCharacters": false
+        "editor.unicodeHighlight.invisibleCharacters": false,
+        "editor.semanticHighlighting.enabled": true
       }
     },
     "languages": [
@@ -54,12 +55,86 @@
         "configuration": "./language-configuration.json"
       }
     ],
-    "grammars": [
+    "semanticTokenTypes": [
+      {
+        "id": "nblk-text",
+        "description": "Text with decoration"
+      },
+      {
+        "id": "nblk-custom",
+        "description": "A custom"
+      },
+      {
+        "id": "nblk-raw",
+        "description": "Raw text"
+      },
+      {
+        "id": "nblk-escape",
+        "description": "An escape"
+      },
+      {
+        "id": "nblk-align",
+        "description": "An alignment marker"
+      },
+      {
+        "id": "nblk-row",
+        "description": "A row marker"
+      },
+      {
+        "id": "nblk-table",
+        "description": "A table marker"
+      },
+      {
+        "id": "nblk-spacer",
+        "description": "A spacer"
+      },
+      {
+        "id": "nblk-fence",
+        "description": "A fence"
+      },
+      {
+        "id": "nblk-cluster",
+        "description": "A decoration cluster"
+      }
+    ],
+    "semanticTokenScopes": [
       {
         "language": "nblk",
-        "scopeName": "text.nblk",
-        "path": "./syntaxes/nblk.tmLanguage.json"
+        "scopes": {
+          "nblk-text": [
+            "variable.other.decorated.nblk"
+          ],
+          "nblk-custom": [
+            "entity.name.function.custom.nblk"
+          ],
+          "nblk-raw": [
+            "markup.inline.raw.string.nblk"
+          ],
+          "nblk-align": [
+            "keyword.control.layout.nblk"
+          ],
+          "nblk-row": [
+            "keyword.control.layout.nblk"
+          ],
+          "nblk-table": [
+            "keyword.control.layout.nblk"
+          ],
+          "nblk-spacer": [
+            "keyword.control.layout.nblk"
+          ],
+          "nblk-cluster": [
+            "storage.modifier.decoration.nblk"
+          ],
+          "nblk-fence": [
+            "punctuation.definition.tag.nblk"
+          ],
+          "nblk-escape": [
+            "punctuation.definition.tag.nblk"
+          ]
+        }
       }
     ]
-  }
+  },
+  "type": "module",
+  "main": "./extension.js"
 }

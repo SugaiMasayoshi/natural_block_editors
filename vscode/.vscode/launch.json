@@ -1,4 +1,4 @@
-// Launches the extension in a new window, with the grammar copied in first.
+// Launches the extension in a new window, with the parser compiled first.
 {
 	"version": "0.2.0",
 	"configurations": [
@@ -9,7 +9,7 @@
 			"args": [
 				"--extensionDevelopmentPath=${workspaceFolder}"
 			],
-			"preLaunchTask": "npm: sync-grammar"
+			"preLaunchTask": "npm: build-parser"
 		}
 	]
 }

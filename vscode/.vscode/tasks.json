@@ -3,8 +3,8 @@
 	"tasks": [
 		{
 			"type": "npm",
-			"script": "sync-grammar",
-			"label": "npm: sync-grammar"
+			"script": "build-parser",
+			"label": "npm: build-parser"
 		}
 	]
 }

@@ -5,40 +5,33 @@
 [natural_block](https://github.com/SugaiMasayoshi/natural_block) の `.nblk` ファイルを、
 エディタで書きやすくするためのものです。
 
-- `grammar/`: TextMate の文法です。どのエディタでも同じものを使います。
+- `parser/`: natural_block のパーサを JavaScript にして、拡張に渡す Dart のパッケージです。
 - `vscode/`: VS Code の拡張です。Open VSX にも出すので、Cursor や VSCodium でも使えます。
+
+色付けは、パーサそのものが返す記号の印（`DocumentNode.marks`）から作ります。記法を
+真似した文法を持たないので、色付けはいつもパーサの読み方と一致します。
 
 ## VS Code の拡張を試す
 
-`vscode/` のフォルダを VS Code で開き、F5 を押します。文法が拡張の中に写され、拡張を
-入れたウィンドウが開きます。
+Dart SDK が要ります。`vscode/` のフォルダを VS Code で開き、F5 を押します。パーサが
+`vscode/out/parser.js` にコンパイルされ、拡張を入れたウィンドウが開きます。
 
-## 文法のテスト
+natural_block のリポジトリが、このリポジトリと同じフォルダに並んでいる必要が
+あります。公開前の natural_block を使うため、`parser/pubspec_overrides.yaml` で
+そちらを指します。
+
+```yaml
+dependency_overrides:
+  natural_block:
+    path: ../../natural_block
+```
+
+## テスト
 
 ```
-cd grammar
-npm install
-npm test
+cd parser
+dart test
 ```
 
-VS Code が色付けに使っている TextMate のエンジン、vscode-textmate で文法を動かして
-確かめます。テストは2つあります。
-
-- **パーサとの一致**: 記号の色が付いた文字が、パーサが記号として読む文字と一致するかを
-  確かめます。入力は natural_block のグリッドと同じで、記号の文字の組を、それぞれの文脈に
-  書いたものです。パーサの答えは `grammar/tests/markup.txt` で、natural_block の
-  `test/grid/markup.txt` を写したものです。
-- **見た目の固定**: `grammar/tests/samples.json` の例の色付けを、
-  `grammar/tests/shapes.txt` に残した結果と比べます。
-
-文法を変えて色付けが変わるのが意図どおりなら、差分を読んでから `npm run update` で
-`shapes.txt` を作り直します。
-
-記法を変えたときは、natural_block の側で `dart run tool/update_grid.dart` を実行して
-表を作り直し、それをこちらに写します。natural_block のリポジトリが、このリポジトリと
-同じフォルダに並んでいる必要があります。
-
-```
-cd grammar
-npm run sync-markup
-```
+印を行と列に直す処理と、拡張が宣言する色の種類が、パーサの印の種類とそろっているかを
+確かめます。

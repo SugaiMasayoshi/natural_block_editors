@@ -1,5 +1,5 @@
 node_modules
 *.vsix
 .env
-# Copied from ../grammar by npm run sync-grammar.
-syntaxes/
+# Compiled from ../parser by npm run build-parser.
+out/
