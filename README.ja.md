@@ -17,7 +17,7 @@ Dart SDK が要ります。`vscode/` のフォルダを VS Code で開き、F5 �
 `vscode/out/parser.js` にコンパイルされ、拡張を入れたウィンドウが開きます。
 
 natural_block のリポジトリが、このリポジトリと同じフォルダに並んでいる必要が
-あります。公開前の natural_block を使うため、`parser/pubspec_overrides.yaml` で
+あります。公開前の変更をすぐ使えるよう、`parser/pubspec_overrides.yaml` で
 そちらを指します。
 
 ```yaml

@@ -20,8 +20,9 @@ You need the Dart SDK. Open the `vscode/` folder in VS Code and press F5.
 The parser is compiled to `vscode/out/parser.js` and a window with the
 extension loaded opens.
 
-natural_block has to be checked out beside this repository. Until it is
-published, `parser/pubspec_overrides.yaml` points at that checkout:
+natural_block has to be checked out beside this repository.
+`parser/pubspec_overrides.yaml` points at that checkout, so changes not yet
+published take effect at once:
 
 ```yaml
 dependency_overrides:
