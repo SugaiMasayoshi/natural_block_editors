@@ -4,7 +4,7 @@
   "publisher": "sugaimasayoshi",
   "description": "Syntax highlighting for natural_block, a markup language that leaves ordinary prose alone.",
   "icon": "icon.png",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "homepage": "https://github.com/SugaiMasayoshi/natural_block_editors#readme",
   "bugs": {

@@ -1,4 +1,4 @@
-## Unreleased
+## 0.2.0
 
 - Follows natural_block 0.5.0.
 - Needs VS Code 1.100 or later, or an editor built on it.
